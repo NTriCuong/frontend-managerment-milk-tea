@@ -1,0 +1,55 @@
+.layout-auth{
+    display: grid;
+    place-items: center;
+    height: 100vh;
+}
+.layout-dashboard{
+   display: grid;
+    grid-template-columns: 240px 1fr;
+    height: 100vh;
+}
+.dashboard-side-bar{
+    background-color: blue;
+}
+
+.dashboard-container{
+    display: grid;
+    grid-template-rows: 60px 1fr;
+    height: 100vh;      /* thêm dòng này */
+    min-height: 0;      /* quan trọng */
+}
+.dashboard-container-info-user{
+    background-color: #fff;
+    border-left: 1px solid #e0e0e0;
+}
+.dashboard-container-content{
+    background-color: #f5f5f5;
+    position: relative;
+    min-height: 0;
+}
+.dashboard-container-content-layout{
+    padding: 20px;
+    padding-bottom: 0;
+    margin-top: 80px;
+    margin-left: 20px;
+    height: calc(100% - 80px);  /* thay vì 100vh */
+    display: grid;
+    grid-template-rows: 60px 1fr;
+    min-height: 0;
+    background-color: #fff;
+}
+.dashboard-container-content-layout-navbar{
+    height: 60px;
+}
+.dashboard-container-content-layout-table{
+    min-height: 0;
+    overflow: auto;
+    height: 100%; /* hoặc bỏ height cũng được vì đã là 1fr */
+}
+.dashboard-container-content-title{
+    position: absolute;
+    left: 40px;
+    top: 30px;
+    font-size: 30px;
+    font-weight: 600;
+}

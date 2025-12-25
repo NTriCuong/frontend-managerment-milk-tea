@@ -1,0 +1,111 @@
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.tool{
+  height:56px;
+  border:0;
+  outline:0;
+  cursor:pointer;
+  border-radius:16px;
+  background:#eef0f4;
+  color:#9aa3af;
+  font-weight:800;
+  font-size:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 10px 26px rgba(17,24,39,.08);
+}
+
+.tool-filter{
+  width:190px;
+  padding:0 18px;
+  justify-content:space-between;
+}
+
+.caret{
+  width:14px;
+  height:14px;
+  border-left:3px solid #9aa3af;
+  border-bottom:3px solid #9aa3af;
+  transform: rotate(-45deg);
+  margin-top:4px;
+}
+
+.tool-search{
+  width:360px;
+  padding:0 16px 0 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.tool-search input{
+  flex:1;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  font-size:26px;
+  font-weight:700;
+  color:#6b7280;
+}
+.tool-search input::placeholder{
+  color:#b8bcc5;
+  font-weight:800;
+}
+
+.icon-btn{
+  width:46px;
+  height:46px;
+  border:0;
+  background:transparent;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.icon-btn svg{
+  width:28px;
+  height:28px;
+  fill:#111827;
+  opacity:.75;
+}
+
+.btn-new{
+  height:56px;
+  width:140px;
+  border:0;
+  border-radius:16px;
+  cursor:pointer;
+  background:#b7f2c8;
+  color:#65b37b;
+  font-weight:900;
+  font-size:28px;
+  box-shadow: 0 10px 26px rgba(34,197,94,.18);
+}
+.btn-new:hover{
+  color:#ffffff;
+}
+.toolbar-wrap{
+  transform: scale(0.7);
+  transform-origin: left top; /* giữ góc trái trên, không bị lệ */
+  padding: 15px;
+  margin-left: 40px;
+}
+.tool-filter-icon-down-small{
+    position: absolute;
+    width:50px;
+    height:50px;
+    left: 150px;
+}
+.select-no-arrow{
+  appearance: none;         /* chuẩn */
+  -webkit-appearance: none; /* Chrome/Safari */
+  -moz-appearance: none;    /* Firefox */
+  background-image: none;   /* đề phòng */
+  padding-right: 0;         /* nếu trước đó chừa chỗ cho arrow */
+}
