@@ -1,13 +1,13 @@
 import './App.css';
 import ComponentLayout from './components/layout/ComponentLayout';
-
+import { Provider } from "react-redux";
+import store from './components/reducers/store';
 function App() {
   return (
     <div className="App">
-      {/* <ComponentLogin/> */}
-      {/* <ComponentContainer/> */}
-      {/* <ComponentSideBar/> */}
-      <ComponentLayout children='dashboard'/>
+      <Provider store={store}>
+        <ComponentLayout children='auth'/>
+      </Provider>
     </div>
   );
 }
