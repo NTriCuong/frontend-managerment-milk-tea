@@ -1,15 +1,12 @@
-import { useState } from "react";
+import {  useState } from "react";
 import { authLogin } from "../../axios/api";
-import { useDispatch } from "react-redux";
 import "./style.css";
-import { setInfoUser } from "../../reducers/infoUser";
-import {setAccessToken, setRefreshToken} from "../../reducers/authSlice";
+import { Link, useNavigate } from "react-router-dom";
 
 const ComponentLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const Api = async () => {
     try {
@@ -17,13 +14,18 @@ const ComponentLogin = () => {
         userName: email,
         password: password,
       });
-      const {user} = res.data;
-      const {accessToken, refreshToken} = res.data;
-      const massage = res.data.message;
-      dispatch(setInfoUser(user));
-      dispatch(setAccessToken(accessToken));
-      dispatch(setRefreshToken(refreshToken));
-      console.log("message", massage);
+      const {user, message, accessToken, refreshToken} = res.data;
+      console.log(accessToken);
+      console.log(refreshToken);
+      
+      
+      // luư access và refresh token vào session
+      sessionStorage.setItem("accessToken", accessToken);
+      sessionStorage.setItem("refreshToken", refreshToken);
+      // (tuỳ chọn) lưu user để reload vẫn còn
+      sessionStorage.setItem("user", JSON.stringify(user));
+      navigate('/dashboard');
+      console.log("message", message);
     } catch (error) {
       console.error("error", error);
     }
@@ -33,6 +35,7 @@ const ComponentLogin = () => {
     e.preventDefault();
     Api();
   }
+
   return (
     <div className="card">
       <h1>Đăng nhập</h1>
@@ -67,9 +70,10 @@ const ComponentLogin = () => {
           />
         </div>
 
-        <a className="forgot" href="#">
+        
+        <Link className="forgot" to="/change-password">
           Đổi mật khẩu
-        </a>
+        </Link>
 
         <div className="actions">
           <button type="submit" onClick={handleLogin}>Đăng nhập</button>
